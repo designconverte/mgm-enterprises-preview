@@ -248,7 +248,7 @@
     } catch (_e) { /* keeps the static hours */ }
   })();
 
-  /* ── forms: step titles, step-2 answers, the request ticket, "details" in a fixed format ── */
+  /* ── forms: step titles, step-2 answers, the request ticket ("details" = question/answer block built by the module) ── */
   var NAMES = { 'bathroom-remodel': 'Bathroom remodel', 'kitchen-remodel': 'Kitchen remodel', 'bathroom-kitchen-remodel': 'Bathroom + kitchen', 'deck': 'Deck' };
   var HOME = { 'We live here': 'we live here', 'Rental or vacation home': 'rental or vacation home' };
   var TITLES = {
@@ -260,7 +260,6 @@
     var now = $('[data-step-now]', form);
     var title = $('[data-step-title]', form);
     var stepEls = $$('[data-cs-step]', form);
-    var details = $('[data-details]', form);
     var sumBox = $('[data-request-summary]', form);
     var sumText = $('[data-request-summary-text]', form);
     var val = function (name) {
@@ -271,11 +270,6 @@
       return c ? c.value : '';
     };
     function compose() {
-      var parts = [];
-      if (val('home')) parts.push('Home: ' + val('home'));
-      if (val('start')) parts.push('Start: ' + val('start'));
-      if (val('notes')) parts.push('Notes: ' + val('notes').replace(/\s+/g, ' '));
-      if (details) details.value = parts.join(' | ').slice(0, 1000);
       if (sumBox && sumText) {
         var zip = (form.querySelector('[name="zip"]') || {}).value || '';
         var bits = [NAMES[val('service')] || '', HOME[val('home')] || '', val('start'), /^\d{5}$/.test(zip) ? 'ZIP ' + zip : ''].filter(Boolean);

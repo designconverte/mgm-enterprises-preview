@@ -105,7 +105,7 @@
     <p class="hero__sub" data-intro>A Cape Cod family business since 2017. Gabriel runs your project from the first visit to the final walkthrough, every selection is made before work starts, and you see how your estimate is&nbsp;built.</p>
     <div class="hero__form" id="estimate" data-hero-form>
 
-<form class="qform qform--cfg" id="quote-hero" data-cs-form="quote-hero" data-cs-mode="steps" action="/mgm-enterprises-preview/api/lead.php" method="post" novalidate aria-labelledby="qf-title-hero"
+<form class="qform qform--cfg" id="quote-hero" data-cs-form="quote-hero" data-cs-form-type="home" data-cs-details="qa" data-cs-mode="steps" action="/mgm-enterprises-preview/api/lead.php" method="post" novalidate aria-labelledby="qf-title-hero"
   data-cs-msg-network="Something went wrong on our side and your request didn't go through. Please try again, or call or text (508) 360-5151."
   data-cs-msg-server="Something went wrong on our side and your request didn't go through. Please try again, or call or text (508) 360-5151."
   data-cs-msg-rate="Something went wrong on our side and your request didn't go through. Please try again, or call or text (508) 360-5151.">
@@ -145,7 +145,7 @@
   </div>
 
   <div class="qstep" data-cs-step="2" hidden>
-    <fieldset class="field" data-need="home">
+    <fieldset class="field" data-need="home" data-cs-question="Do you live in this home?">
       <legend class="lbl">Do you live in this home?</legend>
       <div class="chips chips--2">
         <label class="chip"><input type="radio" name="home" value="We live here"><span>Yes, we live here</span></label>
@@ -154,7 +154,7 @@
       <p class="help">Many Cape homes are rentals or second homes. It changes how we plan the&nbsp;schedule.</p>
       <p class="err" data-need-error="home" hidden>Let us know whether you live in the home.</p>
     </fieldset>
-    <fieldset class="field" data-need="start">
+    <fieldset class="field" data-need="start" data-cs-question="When would you like to start?">
       <legend class="lbl">When would you like to start?</legend>
       <div class="chips">
         <label class="chip"><input type="radio" name="start" value="Within 3 months"><span>Within 3 months</span></label>
@@ -165,11 +165,11 @@
       <p class="help">Any answer works. Good remodels start with a&nbsp;plan.</p>
       <p class="err" data-need-error="start" hidden>Choose when you'd like to start. 'Just planning for now' is&nbsp;fine.</p>
     </fieldset>
-    <div class="field">
+    <div class="field" data-cs-question="Anything else about the project?">
       <label class="lbl" for="notes-hero">Anything else about the project? <span class="opt">(optional)</span></label>
       <textarea class="input" id="notes-hero" name="notes" rows="2" maxlength="700" placeholder="The room as it is today, what you'd change, dates that matter to you…"></textarea>
     </div>
-    <input type="hidden" name="details" value="" data-details>
+    <input type="hidden" name="details" value="">
     <p class="err" data-cs-error-for="details" hidden>Keep the note a little shorter.</p>
     <div class="qactions">
       <button class="btn btn--back" type="button" data-cs-back><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back</button>
@@ -518,7 +518,7 @@
     </div>
     <div data-final-form>
 
-<form class="qform qform--lib" id="quote-final" data-cs-form="quote-final" data-cs-mode="steps" action="/mgm-enterprises-preview/api/lead.php" method="post" novalidate aria-labelledby="ql-title"
+<form class="qform qform--lib" id="quote-final" data-cs-form="quote-final" data-cs-form-type="home" data-cs-details="qa" data-cs-mode="steps" action="/mgm-enterprises-preview/api/lead.php" method="post" novalidate aria-labelledby="ql-title"
   data-cs-msg-network="Something went wrong on our side and your request didn't go through. Please try again, or call or text (508) 360-5151."
   data-cs-msg-server="Something went wrong on our side and your request didn't go through. Please try again, or call or text (508) 360-5151."
   data-cs-msg-rate="Something went wrong on our side and your request didn't go through. Please try again, or call or text (508) 360-5151.">
@@ -545,7 +545,7 @@
       </select></span>
       <span>for</span>
       <label class="sr-only" for="lib-home">The home</label>
-      <span class="lib__sel"><select class="lib__field" id="lib-home" name="home">
+      <span class="lib__sel" data-cs-question="Do you live in this home?"><select class="lib__field" id="lib-home" name="home">
         <option value="We live here">the home I live in</option>
         <option value="Rental or vacation home">a rental or vacation home</option>
       </select></span>
@@ -586,7 +586,7 @@
         <p class="err" data-cs-error-for="email" hidden>Enter a valid email address.</p>
       </div>
     </div>
-    <input type="hidden" name="details" value="" data-details>
+    <input type="hidden" name="details" value="">
     <fieldset class="consent" data-legal-review>
       <legend>Text messages</legend>
       <label class="check"><input type="radio" name="sms_consent" value="yes"><span>Yes, I consent to receive recurring text messages from MGM Enterprise Inc at (508) 360-5151 about my estimate request and project, including appointment reminders, scheduling and project updates. Message frequency varies. Message &amp; data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase.</span></label>
