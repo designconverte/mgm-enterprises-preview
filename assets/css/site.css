@@ -634,6 +634,17 @@ body[data-header="solid"] .hdr .hdr__logo .on-dark { display: none; }
 .plain__aside { background: var(--mgm-steel); border-radius: var(--mgm-r-lg); padding: clamp(28px, 4vw, 48px); display: grid; place-items: center; min-height: 280px; }
 .sc-ping.is-static { transform: none; opacity: 1; }
 @media (max-width: 1023px) { .plain__grid { grid-template-columns: 1fr; } }
+
+.legal { max-width: 72ch; padding-bottom: clamp(64px, 8vw, 120px); }
+.legal h1 { font: 400 var(--t-h2)/1.06 var(--serif); letter-spacing: -.02em; }
+.legal__meta { margin-top: 14px; color: var(--mgm-slate); font-size: 15px; }
+.legal section { margin-top: clamp(32px, 4vw, 48px); }
+.legal h2 { font: 400 clamp(24px, 2.2vw, 30px)/1.2 var(--serif); margin-bottom: 12px; }
+.legal h3 { font-size: 17px; font-weight: 700; margin: 18px 0 8px; }
+.legal p, .legal li { font-size: 17px; line-height: 1.65; }
+.legal p + p { margin-top: 12px; }
+.legal ul, .legal ol { padding-left: 1.3em; display: grid; gap: 8px; margin-top: 8px; }
+.legal ul { list-style: disc; } .legal ol { list-style: decimal; } .legal li::marker { color: var(--mgm-atlantic); }
 .rent, .price { overflow-x: clip; }
 @media (max-width: 1023px) { .post__card { margin-right: 3%; } }
 @media (min-width: 1024px) { .hero__stage { align-items: flex-start; } .hero__stage .stage { position: sticky; top: calc(var(--hdr) + 10px); height: calc(min(100svh, 1000px) - var(--hdr) - 34px); min-height: 0; } }
