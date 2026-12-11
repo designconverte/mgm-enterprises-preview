@@ -1,5 +1,5 @@
 /* Public module configuration (no secrets).
-   Tracking: off until the partner sends the tags (GTM/GA4/Meta); with mode 'off' nothing external loads.
+   Tracking: GA4 + Meta Pixel + Google Ads, direct (the preview copy forces it off).
    serviceArea.zips: Barnstable County + the 11 South Shore towns (GeoNames postal codes); other ZIPs still send,
    with the form's "outside the towns we usually cover" note. */
 window.CS_CONFIG = {
@@ -23,10 +23,10 @@ window.CS_CONFIG = {
     outOfArea: 'accept-with-message'
   },
   tracking: {
-    mode: 'off',
-    ga4: null,
-    metaPixel: null,
-    googleAds: null,
+    mode: 'direct',
+    ga4: 'G-39XE5H8ERP',
+    metaPixel: '2149538592377259',
+    googleAds: { id: 'AW-18527625429', leadLabel: null, callLabel: null },
     gtm: null,
     consentDefault: 'granted',
     leadValue: null,
