@@ -1,4 +1,4 @@
-/* MGM Enterprises · home: page motion and UI.
+/* MGM Enterprises · page motion and UI (home and the inner pages).
    Everything is visible in the HTML first; motion starts from that final state (gsap.from with clearProps).
    GSAP, ScrollTrigger, Lenis and the stage are optional: without them the page still works and shows everything. */
 (function () {
@@ -300,6 +300,16 @@
         var first = $('input', miss[0]); if (first) first.focus();
       }
     }, true);
+    if (form.getAttribute('data-cs-mode') === 'single') {
+      /* one-page form: the module only validates on submit, so the required answers are checked there first */
+      form.addEventListener('submit', function (e) {
+        var miss = need(true);
+        if (miss.length) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          var first = $('input', miss[0]); if (first) first.focus();
+        }
+      }, true);
+    }
     form.addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' || (e.target && e.target.tagName === 'TEXTAREA')) return;
       if (need(false).length) { need(true); e.preventDefault(); e.stopImmediatePropagation(); }
@@ -381,6 +391,14 @@
   /* any service card or estimate CTA → the hero form; a service picked elsewhere plays in the stage */
   function goEstimate(svc, zip) {
     if (!heroForm) {
+      /* pages without the configurator (contact): their own form; otherwise the home's */
+      var own = $('#estimate');
+      if (own) {
+        scrollToEl(own, -(parseFloat(getComputedStyle(doc).getPropertyValue('--hdr')) || 76) - 12);
+        var f = $('input:not([type="hidden"]):not([tabindex="-1"]), select', own);
+        if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, reduce ? 0 : 700);
+        return;
+      }
       var home = $('.hdr__logo');
       window.location.href = (home ? home.getAttribute('href') : '/') + '#estimate';
       return;
@@ -403,9 +421,22 @@
       }
     }, wait);
   }
+  /* in-page service links play the stage; a card that points to a service page (home → LPs) just navigates */
   $$('[data-service]').forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    if (href && href.charAt(0) !== '#') return;
     a.addEventListener('click', function (e) { e.preventDefault(); goEstimate(a.getAttribute('data-service')); });
   });
+  /* "add the 3D design to my request" (/bathroom-remodel/): ticks the optional step-2 question and opens the form */
+  $$('[data-want-3d]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var box = heroForm && heroForm.querySelector('input[name="x3d"]');
+      if (box && !box.checked) { box.checked = true; box.dispatchEvent(new Event('change', { bubbles: true })); }
+      goEstimate(a.getAttribute('data-want-3d') || null);
+    });
+  });
+  window.MGMGoEstimate = goEstimate;
   $$('[data-go-estimate]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (a.hasAttribute('data-menu-link')) return;

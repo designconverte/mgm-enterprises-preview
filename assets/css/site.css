@@ -668,3 +668,11 @@ body[data-header="solid"] .hdr .hdr__logo .on-dark { display: none; }
   .svc__bar { position: relative; flex: 1; height: 2px; background: var(--mgm-line); border-radius: 2px; overflow: hidden; }
   .svc__bar i { position: absolute; inset: 0; background: var(--mgm-atlantic); transform-origin: left center; transform: scaleX(0); }
 }
+
+.field--x3d[data-x3d=""] { display: none; }
+.check--x3d { font-size: 14px; color: var(--mgm-steel); font-weight: 700; align-items: center; }
+.check--x3d .opt { font-weight: 400; }
+
+@media (max-width: 1279px) { .hdr__nav { display: none; } .hdr__act { margin-left: auto; } .menu-btn { display: inline-flex; } }
+.hdr__nav a[aria-current="page"] { opacity: 1; background-size: 100% 1px; }
+.smenu__nav a[aria-current="page"] { color: var(--mgm-atlantic); }

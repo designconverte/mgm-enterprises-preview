@@ -5,7 +5,9 @@
    2 cards de serviço: o vídeo toca só enquanto o card está na tela.
    (o vídeo da seção 7, a câmera que entra pela janela do logo, fica em mark.js)
    Movimento reduzido ou economia de dados: nada de vídeo (fica a foto).
-   Loops em vai-e-volta (sem corte), H.264 sem áudio: 1280 em tela larga, 854 no resto. */
+   Loops em vai-e-volta (sem corte), H.264 sem áudio: 1280 em tela larga, 854 no resto.
+   LPs do Ads (body[data-lp], F4b 2026-12-10): o vídeo do palco só entra depois da 1ª interação (rolagem, toque, clique, tecla).
+   Sem isso o vídeo que aparece no palco pronto vira um LCP tardio (~5 s medido com 4G lento + CPU 4x); a interação encerra o LCP. */
 (function () {
   'use strict';
   /* a prévia mora numa subpasta (…github.io/<repo>/): o caminho vem do próprio script, nunca da raiz do domínio */
@@ -68,6 +70,16 @@
     stage.insertBefore(box, canvas ? canvas.nextSibling : stage.firstChild);
     var SETS = { bathroom: ['bathroom'], kitchen: ['kitchen'], deck: ['deck'], both: ['bathroom', 'kitchen'] };
     var preparedKey = null, shownKey = null, timer = 0, inView = true;
+    var interacted = !document.body.hasAttribute('data-lp');
+    if (!interacted) {
+      var opened = function () {
+        if (interacted) return;
+        interacted = true;
+        ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function (t) { window.removeEventListener(t, opened, true); });
+        sync();
+      };
+      ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function (t) { window.addEventListener(t, opened, { capture: true, passive: true }); });
+    }
     var loaded = document.readyState === 'complete';
 
     function hide() {
@@ -114,7 +126,7 @@
       if (!key) return;
       var built = stage.classList.contains('is-built');
       /* a página termina de carregar primeiro (o vídeo não disputa banda com o LCP); se o cômodo já está pronto, carrega já */
-      if (key !== preparedKey && (loaded || built)) prepare(key);
+      if (key !== preparedKey && (loaded || built) && interacted) prepare(key);
       if (!built) { if (shownKey) hide(); return; }
       if (shownKey !== key && key === preparedKey) show(key);
     }

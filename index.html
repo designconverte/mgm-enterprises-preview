@@ -24,11 +24,11 @@
 <link rel="apple-touch-icon" href="/mgm-enterprises-preview/assets/img/icon-180.png">
 <link rel="preload" href="/mgm-enterprises-preview/assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/mgm-enterprises-preview/assets/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-
 <link rel="stylesheet" href="/mgm-enterprises-preview/assets/css/fonts.css">
 <link rel="stylesheet" href="/mgm-enterprises-preview/assets/css/tokens.css">
 <link rel="stylesheet" href="/mgm-enterprises-preview/assets/css/form.css">
 <link rel="stylesheet" href="/mgm-enterprises-preview/assets/css/site.css">
+
 <script defer src="/mgm-enterprises-preview/assets/js/cs-config.js"></script>
 <script defer src="/mgm-enterprises-preview/assets/js/cs-track.js"></script>
 <script defer src="/mgm-enterprises-preview/assets/js/cs-lead-form.js"></script>
@@ -81,11 +81,11 @@
     </a>
     <nav class="hdr__nav" aria-label="Main">
       <ul>
-        <li><a href="/mgm-enterprises-preview/#services">What we remodel</a></li>
-        <li><a href="/mgm-enterprises-preview/#method">How we work</a></li>
-        <li><a href="/mgm-enterprises-preview/#family">The company</a></li>
-        <li><a href="/mgm-enterprises-preview/#area">Where we work</a></li>
-        <li><a href="/mgm-enterprises-preview/#faq">FAQ</a></li>
+        <li><a href="/mgm-enterprises-preview/bathroom-remodel/" data-path="/bathroom-remodel/">Bathroom remodel</a></li>
+        <li><a href="/mgm-enterprises-preview/kitchen-remodel/" data-path="/kitchen-remodel/">Kitchen remodel</a></li>
+        <li><a href="/mgm-enterprises-preview/decks/" data-path="/decks/">Decks</a></li>
+        <li><a href="/mgm-enterprises-preview/about/" data-path="/about/">The company</a></li>
+        <li><a href="/mgm-enterprises-preview/contact/" data-path="/contact/">Contact</a></li>
       </ul>
     </nav>
     <div class="hdr__act">
@@ -125,10 +125,10 @@
     <fieldset class="field">
       <legend class="sr-only">What's your project?</legend>
       <div class="tiles">
-        <label class="tile"><input type="radio" name="service" value="bathroom-remodel"><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-shower"></use></svg><span><span class="tile__name">Bathroom</span><span class="tile__sub">Our focus</span></span></span></label>
-        <label class="tile"><input type="radio" name="service" value="kitchen-remodel"><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-cabinets"></use></svg><span><span class="tile__name">Kitchen</span><span class="tile__sub">Custom cabinets</span></span></span></label>
-        <label class="tile"><input type="radio" name="service" value="bathroom-kitchen-remodel"><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-both"></use></svg><span><span class="tile__name">Both</span><span class="tile__sub">Bath + kitchen</span></span></span></label>
-        <label class="tile"><input type="radio" name="service" value="deck"><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-deck"></use></svg><span><span class="tile__name">Deck</span><span class="tile__sub">Outdoor</span></span></span></label>
+        <label class="tile"><input type="radio" name="service" value="bathroom-remodel" ><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-shower"></use></svg><span><span class="tile__name">Bathroom</span><span class="tile__sub">Our focus</span></span></span></label>
+        <label class="tile"><input type="radio" name="service" value="kitchen-remodel" ><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-cabinets"></use></svg><span><span class="tile__name">Kitchen</span><span class="tile__sub">Custom cabinets</span></span></span></label>
+        <label class="tile"><input type="radio" name="service" value="bathroom-kitchen-remodel" ><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-both"></use></svg><span><span class="tile__name">Both</span><span class="tile__sub">Bath + kitchen</span></span></span></label>
+        <label class="tile"><input type="radio" name="service" value="deck" ><span class="tile__face"><svg class="ic" aria-hidden="true"><use href="#i-deck"></use></svg><span><span class="tile__name">Deck</span><span class="tile__sub">Outdoor</span></span></span></label>
       </div>
       <p class="err" data-cs-error-for="service" hidden>Choose your project: bathroom, kitchen, both or a deck.</p>
     </fieldset>
@@ -164,6 +164,10 @@
       </div>
       <p class="help">Any answer works. Good remodels start with a&nbsp;plan.</p>
       <p class="err" data-need-error="start" hidden>Choose when you'd like to start. 'Just planning for now' is&nbsp;fine.</p>
+    </fieldset>
+    <fieldset class="field field--x3d" data-x3d="" data-cs-question="3D design of the new bathroom (paid add-on)">
+      <legend class="sr-only">3D design</legend>
+      <label class="check check--x3d"><input type="checkbox" name="x3d" value="Yes, I'd like to hear about it"><span>I'd like to hear about the 3D design <span class="opt">(optional, paid add-on)</span></span></label>
     </fieldset>
     <div class="field" data-cs-question="Anything else about the project?">
       <label class="lbl" for="notes-hero">Anything else about the project? <span class="opt">(optional)</span></label>
@@ -262,15 +266,15 @@
       </div>
     </div>
     <div class="sheets" data-sheets>
-      <a class="sheet sheet--focus" href="#estimate" data-service="bathroom-remodel" data-cta="service-bathroom" data-cta-location="services">
+      <a class="sheet sheet--focus" href="/mgm-enterprises-preview/bathroom-remodel/" data-service="bathroom-remodel" data-cta="service-bathroom" data-cta-location="services">
         <div class="sheet__media"><img src="/mgm-enterprises-preview/assets/img/rooms/room-bathroom-800.webp" srcset="/mgm-enterprises-preview/assets/img/rooms/room-bathroom-800.webp 800w, /mgm-enterprises-preview/assets/img/rooms/room-bathroom-1280.webp 1280w" sizes="(max-width: 1023px) 80vw, 40vw" width="1280" height="855" alt="Inspiration photo of a finished bathroom: white shaker vanity, glass shower, patterned floor tile" loading="lazy" decoding="async"><span class="sheet__tag">Our focus</span></div>
         <div class="sheet__body"><span class="sheet__no">A-1 · Inspiration photo</span><span class="sheet__name">Bathroom remodel</span><span class="sheet__go"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span><span class="sheet__line">Full remodels, planned in pre-construction and built trade by trade. Optional 3D design as a paid&nbsp;add-on.</span></div>
       </a>
-      <a class="sheet" href="#estimate" data-service="kitchen-remodel" data-cta="service-kitchen" data-cta-location="services">
+      <a class="sheet" href="/mgm-enterprises-preview/kitchen-remodel/" data-service="kitchen-remodel" data-cta="service-kitchen" data-cta-location="services">
         <div class="sheet__media"><img src="/mgm-enterprises-preview/assets/img/rooms/room-kitchen-800.webp" srcset="/mgm-enterprises-preview/assets/img/rooms/room-kitchen-800.webp 800w, /mgm-enterprises-preview/assets/img/rooms/room-kitchen-1280.webp 1280w" sizes="(max-width: 1023px) 80vw, 30vw" width="1280" height="853" alt="Inspiration photo of a bright white kitchen with gray subway tile under a window" loading="lazy" decoding="async"></div>
         <div class="sheet__body"><span class="sheet__no">A-2 · Inspiration photo</span><span class="sheet__name">Kitchen remodel</span><span class="sheet__go"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span><span class="sheet__line">Custom cabinets are built to order, so the schedule is planned around them from the&nbsp;start.</span></div>
       </a>
-      <a class="sheet" href="#estimate" data-service="deck" data-cta="service-deck" data-cta-location="services">
+      <a class="sheet" href="/mgm-enterprises-preview/decks/" data-service="deck" data-cta="service-deck" data-cta-location="services">
         <div class="sheet__media"><img src="/mgm-enterprises-preview/assets/img/rooms/room-deck-800.webp" sizes="(max-width: 1023px) 80vw, 30vw" width="800" height="534" alt="Inspiration photo of a new wood deck with railings and stairs to a backyard" loading="lazy" decoding="async"></div>
         <div class="sheet__body"><span class="sheet__no">A-3 · Inspiration photo</span><span class="sheet__name">Decks</span><span class="sheet__go"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span><span class="sheet__line">Planned with the same method as our&nbsp;interiors.</span></div>
       </a>
@@ -538,10 +542,10 @@
       <span>I'm planning a</span>
       <label class="sr-only" for="lib-service">Your project</label>
       <span class="lib__sel"><select class="lib__field" id="lib-service" name="service">
-        <option value="bathroom-remodel">bathroom remodel</option>
-        <option value="kitchen-remodel">kitchen remodel</option>
-        <option value="bathroom-kitchen-remodel">bathroom and kitchen remodel</option>
-        <option value="deck">deck project</option>
+        <option value="bathroom-remodel" >bathroom remodel</option>
+        <option value="kitchen-remodel" >kitchen remodel</option>
+        <option value="bathroom-kitchen-remodel" >bathroom and kitchen remodel</option>
+        <option value="deck" >deck project</option>
       </select></span>
       <span>for</span>
       <label class="sr-only" for="lib-home">The home</label>
@@ -630,18 +634,22 @@
         <p class="slogan">Building relationships as we build dreams.</p>
       </div>
       <div class="ftr__col">
+        <p class="ftr__k">Pages</p>
+        <ul>
+          <li><a href="/mgm-enterprises-preview/bathroom-remodel/">Bathroom remodel</a></li>
+          <li><a href="/mgm-enterprises-preview/kitchen-remodel/">Kitchen remodel</a></li>
+          <li><a href="/mgm-enterprises-preview/decks/">Decks</a></li>
+          <li><a href="/mgm-enterprises-preview/about/">The company</a></li>
+          <li><a href="/mgm-enterprises-preview/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div class="ftr__col">
         <p class="ftr__k">Contact</p>
         <ul>
           <li><a href="tel:+15083605151" data-cta-location="footer"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg>(508) 360-5151</a></li>
           <li><a href="sms:+15083605151?body=Hi%2C%20I&#39;m%20planning%20a%20remodel%20and%20would%20like%20to%20talk." data-cta-location="footer"><svg class="ic" aria-hidden="true"><use href="#i-chat"></use></svg>Text us</a></li>
           <li><a href="mailto:mgmbuilderscompany@gmail.com" data-cta-location="footer"><svg class="ic" aria-hidden="true"><use href="#i-mail"></use></svg>mgmbuilderscompany@gmail.com</a></li>
-        </ul>
-      </div>
-      <div class="ftr__col">
-        <p class="ftr__k">Hours</p>
-        <ul>
           <li><svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>Mon–Fri · 8 AM–4 PM</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>Hyannis, MA</li>
         </ul>
       </div>
       <div class="ftr__col">
@@ -649,6 +657,7 @@
         <ul>
           <li><a href="https://www.instagram.com/mgmenterprises.co/" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-instagram"></use></svg>Instagram</a></li>
           <li><a href="https://facebook.com/mgmenterprises" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-facebook"></use></svg>Facebook</a></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>Hyannis, MA</li>
         </ul>
       </div>
     </div>
@@ -664,11 +673,11 @@
 <div class="smenu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" data-menu hidden>
   <nav class="smenu__nav" aria-label="Mobile">
     <ul>
-      <li><a href="/mgm-enterprises-preview/#services" data-menu-link><span aria-hidden="true">01</span>What we remodel</a></li>
-      <li><a href="/mgm-enterprises-preview/#method" data-menu-link><span aria-hidden="true">02</span>How we work</a></li>
-      <li><a href="/mgm-enterprises-preview/#family" data-menu-link><span aria-hidden="true">03</span>The company</a></li>
-      <li><a href="/mgm-enterprises-preview/#area" data-menu-link><span aria-hidden="true">04</span>Where we work</a></li>
-      <li><a href="/mgm-enterprises-preview/#faq" data-menu-link><span aria-hidden="true">05</span>FAQ</a></li>
+      <li><a href="/mgm-enterprises-preview/bathroom-remodel/" data-path="/bathroom-remodel/" data-menu-link><span aria-hidden="true">01</span>Bathroom remodel</a></li>
+      <li><a href="/mgm-enterprises-preview/kitchen-remodel/" data-path="/kitchen-remodel/" data-menu-link><span aria-hidden="true">02</span>Kitchen remodel</a></li>
+      <li><a href="/mgm-enterprises-preview/decks/" data-path="/decks/" data-menu-link><span aria-hidden="true">03</span>Decks</a></li>
+      <li><a href="/mgm-enterprises-preview/about/" data-path="/about/" data-menu-link><span aria-hidden="true">04</span>The company</a></li>
+      <li><a href="/mgm-enterprises-preview/contact/" data-path="/contact/" data-menu-link><span aria-hidden="true">05</span>Contact</a></li>
     </ul>
   </nav>
   <div class="smenu__foot">
@@ -688,7 +697,7 @@
 </nav>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"MGM Enterprises","legalName":"MGM Enterprise Inc","url":"https://mgmenterprisesco.com/","telephone":"+1-508-360-5151","email":"mgmbuilderscompany@gmail.com","slogan":"Building relationships as we build dreams.","foundingDate":"2017","logo":"https://mgmenterprisesco.com/assets/img/brand/icon.svg","address":{"@type":"PostalAddress","addressLocality":"Hyannis","addressRegion":"MA","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"16:00"}],"areaServed":["Cape Cod, MA","South Shore, MA","Bourne, MA","Sandwich, MA","Falmouth, MA","Mashpee, MA","Hyannis, MA","West Barnstable, MA","Marstons Mills, MA","Cotuit, MA","Yarmouth, MA","Dennis, MA","Harwich, MA","Brewster, MA","Chatham, MA","Orleans, MA","Eastham, MA","Wellfleet, MA","Truro, MA","Provincetown, MA","Plymouth, MA","Kingston, MA","Duxbury, MA","Pembroke, MA","Marshfield, MA","Hanover, MA","Norwell, MA","Scituate, MA","Hingham, MA","Cohasset, MA","Hull, MA"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bathroom remodel"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Kitchen remodel"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Decks"}}],"sameAs":["https://www.instagram.com/mgmenterprises.co/","https://facebook.com/mgmenterprises"]}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":"https://mgmenterprisesco.com/#business","name":"MGM Enterprises","legalName":"MGM Enterprise Inc","url":"https://mgmenterprisesco.com/","telephone":"+1-508-360-5151","email":"mgmbuilderscompany@gmail.com","slogan":"Building relationships as we build dreams.","foundingDate":"2017","logo":"https://mgmenterprisesco.com/assets/img/brand/icon.svg","address":{"@type":"PostalAddress","addressLocality":"Hyannis","addressRegion":"MA","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"16:00"}],"areaServed":["Cape Cod, MA","South Shore, MA","Bourne, MA","Sandwich, MA","Falmouth, MA","Mashpee, MA","Hyannis, MA","West Barnstable, MA","Marstons Mills, MA","Cotuit, MA","Yarmouth, MA","Dennis, MA","Harwich, MA","Brewster, MA","Chatham, MA","Orleans, MA","Eastham, MA","Wellfleet, MA","Truro, MA","Provincetown, MA","Plymouth, MA","Kingston, MA","Duxbury, MA","Pembroke, MA","Marshfield, MA","Hanover, MA","Norwell, MA","Scituate, MA","Hingham, MA","Cohasset, MA","Hull, MA"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Bathroom remodel"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Kitchen remodel"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Decks"}}],"sameAs":["https://www.instagram.com/mgmenterprises.co/","https://facebook.com/mgmenterprises"]}
 </script>
 
 </body>
