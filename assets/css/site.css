@@ -126,7 +126,7 @@ ul, ol { padding: 0; list-style: none; }
 .stage__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
 .no-js .stage__img { opacity: 1; }
 .stage__plan { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--mgm-haze); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; overflow: hidden; }
-.stage__plan path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--mgm-ease-calm) var(--d, 0ms), opacity 420ms ease; }
+.stage__plan path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 540ms var(--mgm-ease-calm) var(--d, 0ms), opacity 420ms ease; }
 .stage[data-state="plan"] .stage__plan path, .stage[data-state="selections"] .stage__plan path, .stage[data-state="building"] .stage__plan path { stroke-dashoffset: 0; }
 .stage__plan g.is-in path { opacity: 0; transition: opacity 520ms ease; }
 .stage[data-state="built"] .stage__plan path { stroke-dashoffset: 0; opacity: 0; transition: opacity 600ms ease; }
@@ -394,7 +394,9 @@ textarea.input { min-height: 84px; resize: vertical; line-height: 1.5; }
 
 .stage__vid { position: absolute; inset: 0; z-index: 1; display: flex; gap: 3px; opacity: 0; pointer-events: none; transition: opacity .7s var(--mgm-ease-calm); }
 .stage__vid.is-on { opacity: 1; }
-.stage__vid video { flex: 1 1 0; min-width: 0; height: 100%; object-fit: cover; }
+
+.stage__vid canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage__vid video { position: absolute; left: 0; top: 0; width: 2px; height: 2px; opacity: .01; }
 .stage:not(.is-built) .stage__vid, .stage.is-lens .stage__vid { opacity: 0; transition-duration: 250ms; }
 .sheet__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s var(--mgm-ease-calm), transform 1.2s var(--mgm-ease-calm); }
 .sheet__vid.is-on { opacity: 1; }

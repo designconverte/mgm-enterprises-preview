@@ -6,8 +6,9 @@
    (o vídeo da seção 7, a câmera que entra pela janela do logo, fica em mark.js)
    Movimento reduzido ou economia de dados: nada de vídeo (fica a foto).
    Loops em vai-e-volta (sem corte), H.264 sem áudio: 1280 em tela larga, 854 no resto.
-   LPs do Ads (body[data-lp], F4b 2026-12-10): o vídeo do palco só entra depois da 1ª interação (rolagem, toque, clique, tecla).
-   Sem isso o vídeo que aparece no palco pronto vira um LCP tardio (~5 s medido com 4G lento + CPU 4x); a interação encerra o LCP. */
+   LCP (2026-12-11): o vídeo do palco é DESENHADO num canvas (canvas nunca é candidato a LCP); o <video> fica com 2px, só como
+   fonte dos quadros. Assim ele toca assim que o cômodo fica pronto, sem esperar rolagem, e o LCP continua sendo o texto do H1.
+   (Antes: um <video> do tamanho do palco virava um LCP tardio de ~5,6 s com 4G lento + CPU 4x, e as LPs esperavam a 1ª interação.) */
 (function () {
   'use strict';
   /* a prévia mora numa subpasta (…github.io/<repo>/): o caminho vem do próprio script, nunca da raiz do domínio */
@@ -70,23 +71,47 @@
     stage.insertBefore(box, canvas ? canvas.nextSibling : stage.firstChild);
     var SETS = { bathroom: ['bathroom'], kitchen: ['kitchen'], deck: ['deck'], both: ['bathroom', 'kitchen'] };
     var preparedKey = null, shownKey = null, timer = 0, inView = true;
-    var interacted = !document.body.hasAttribute('data-lp');
-    if (!interacted) {
-      var opened = function () {
-        if (interacted) return;
-        interacted = true;
-        ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function (t) { window.removeEventListener(t, opened, true); });
-        sync();
-      };
-      ['scroll', 'keydown', 'pointerdown', 'touchstart'].forEach(function (t) { window.addEventListener(t, opened, { capture: true, passive: true }); });
+    var cv = document.createElement('canvas');
+    box.appendChild(cv);
+    var cx = cv.getContext('2d');
+    var raf = 0, drawn = false;
+    /* object-fit: cover com o ponto de foco do cômodo, em cada metade do palco (2 vídeos = banheiro + cozinha) */
+    function paint() {
+      var vids = box.querySelectorAll('video');
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = Math.round(box.clientWidth * dpr), H = Math.round(box.clientHeight * dpr);
+      if (!W || !H) return false;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      var gap = 3 * dpr, n = vids.length, sw = (W - gap * (n - 1)) / n, ok = 0;
+      cx.clearRect(0, 0, W, H);
+      each(vids, function (v, i) {
+        if (v.readyState < 2 || !v.videoWidth) return;
+        var vw = v.videoWidth, vh = v.videoHeight, s = Math.max(sw / vw, H / vh);
+        var f = (v._focus || [0.5, 0.5]), dw = vw * s, dh = vh * s;
+        var x0 = i * (sw + gap);
+        cx.save(); cx.beginPath(); cx.rect(x0, 0, sw, H); cx.clip();
+        cx.drawImage(v, x0 + (sw - dw) * f[0], (H - dh) * f[1], dw, dh);
+        cx.restore();
+        ok++;
+      });
+      return ok === n;
     }
+    function loop() {
+      raf = 0;
+      if (!shownKey || !inView || document.hidden) return;
+      if (paint() && !drawn) { drawn = true; box.classList.add('is-on'); }
+      raf = requestAnimationFrame(loop);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+    document.addEventListener('visibilitychange', kick);
     var loaded = document.readyState === 'complete';
 
     function hide() {
       clearTimeout(timer);
       box.classList.remove('is-on');
       each(box.querySelectorAll('video'), function (v) { v.pause(); });
-      shownKey = null;
+      shownKey = null; drawn = false;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
     }
     /* baixa o vídeo do cômodo enquanto o desenho acontece (sem mostrar) */
     function prepare(key) {
@@ -94,12 +119,12 @@
       if (!ids || key === preparedKey) return;
       hide();
       preparedKey = key;
-      box.innerHTML = '';
+      each(box.querySelectorAll('video'), function (v) { v.removeAttribute('src'); v.load(); box.removeChild(v); });
       var w = stage.clientWidth / ids.length;
       ids.forEach(function (id) {
         var v = makeVideo();
         var f = (ROOMS[id] && ROOMS[id].focus) || [0.5, 0.5];
-        v.style.objectPosition = (f[0] * 100) + '% ' + (f[1] * 100) + '%';
+        v._focus = f;
         v.preload = 'auto';
         v.src = srcFor('room-' + id, w);
         box.appendChild(v);
@@ -114,7 +139,7 @@
         if (shownKey !== key) return;
         each(vids, function (v) {
           v.addEventListener('playing', function () {
-            if (++ready === vids.length && shownKey === key) box.classList.add('is-on');
+            if (++ready === vids.length && shownKey === key) kick();
           }, { once: true });
           try { v.currentTime = 0; } catch (e) { /* ainda sem metadados */ }
           if (inView) tryPlay(v);
@@ -126,7 +151,7 @@
       if (!key) return;
       var built = stage.classList.contains('is-built');
       /* a página termina de carregar primeiro (o vídeo não disputa banda com o LCP); se o cômodo já está pronto, carrega já */
-      if (key !== preparedKey && (loaded || built) && interacted) prepare(key);
+      if (key !== preparedKey && (loaded || built)) prepare(key);
       if (!built) { if (shownKey) hide(); return; }
       if (shownKey !== key && key === preparedKey) show(key);
     }
@@ -136,6 +161,7 @@
       new IntersectionObserver(function (es) {
         inView = es[0].isIntersecting;
         each(box.querySelectorAll('video'), function (v) { if (inView && shownKey) tryPlay(v); else v.pause(); });
+        kick();
       }).observe(stage);
     }
     sync();

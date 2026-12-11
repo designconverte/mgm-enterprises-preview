@@ -20,6 +20,8 @@
     bathroom: 'bathroom', kitchen: 'kitchen', both: 'both'
   };
   var SVGNS = 'http://www.w3.org/2000/svg';
+  /* tempo do palco: 1 = o desenho original (~5,6 s no banheiro); 1.75 = ~3,3 s (pedido do usuário 2026-12-11) */
+  var SPEED = 1.75;
 
   /* ── easing ── */
   function clamp01(t) { return t < 0 ? 0 : t > 1 ? 1 : t; }
@@ -147,7 +149,7 @@
             path.setAttribute('d', d);
             path.setAttribute('pathLength', '1');
             path.setAttribute('vector-effect', 'non-scaling-stroke');
-            path.style.setProperty('--d', (Math.min(n, 140) * 7) + 'ms');
+            path.style.setProperty('--d', (Math.min(n, 140) * 4) + 'ms');
             n++;
             sg.appendChild(path);
           };
@@ -282,7 +284,7 @@
           cells.forEach(function (c) { c.t = (c.row / Math.max(1, maxRow)) * (D - cd) * 0.82 + c.col * 9; });
           var gap = 1.2;
           draw = function (now) {
-            var e = now - t0;
+            var e = (now - t0) * SPEED;
             var allDone = true;
             for (var i = 0; i < cells.length; i++) {
               var c = cells[i];
@@ -301,7 +303,7 @@
         } else if (mode === 'roller') {
           var passes = 6, D2 = 820, pd = 320;
           draw = function (now) {
-            var e = now - t0;
+            var e = (now - t0) * SPEED;
             for (var i = 0; i < passes; i++) {
               var k = (e - i * (D2 - pd) / passes) / pd;
               if (k <= 0) continue;
@@ -320,7 +322,7 @@
           var D3 = Math.max(pdur + 80, Math.min(820, n * 150 + pdur));
           var gapT = n > 1 ? (D3 - pdur) / (n - 1) : 0;
           draw = function (now) {
-            var e = now - t0;
+            var e = (now - t0) * SPEED;
             for (var i = 0; i < n; i++) {
               var k = (e - i * gapT) / pdur;
               if (k <= 0) continue;
@@ -348,7 +350,7 @@
           var R = 4000, D4 = 950, bd = 380;
           var rmax = 0; polys.forEach(function (poly) { poly.forEach(function (q) { rmax = Math.max(rmax, Math.hypot(q[0] - vp[0], q[1] - vp[1])); }); });
           draw = function (now) {
-            var e = now - t0;
+            var e = (now - t0) * SPEED;
             for (var i = 0; i < nb; i++) {
               var j = nb - 1 - i; /* from the house wall outward */
               var k = (e - i * (D4 - bd) / nb) / bd;
@@ -371,7 +373,7 @@
           var bb = bbox(st.polys), sw = st.step || 30;
           var strips = Math.ceil((bb[2] - bb[0]) / sw), D5 = 860, sd = 320;
           draw = function (now) {
-            var e = now - t0;
+            var e = (now - t0) * SPEED;
             for (var i = 0; i < strips; i++) {
               var k = (e - i * (D5 - sd) / strips) / sd;
               if (k <= 0) continue;
@@ -388,7 +390,7 @@
           };
         } else { /* fade */
           draw = function (now) {
-            var k = (now - t0) / 520;
+            var k = (now - t0) * SPEED / 520;
             ctx.globalAlpha = clamp01(outCubic(k));
             ctx.drawImage(L, 0, 0, L.width, L.height, 0, 0, L.width / dpr, L.height / dpr);
             ctx.globalAlpha = 1;
@@ -463,12 +465,12 @@
         railAt('', false);
         void el.offsetWidth;
         setState('plan');
-        return Promise.all([loads, wait(950, my)]);
+        return Promise.all([loads, wait(560, my)]);
       }).then(function (r) {
         if (!r || !r[1] || my !== token) return;
         buildPicks();
         setState('selections');
-        return wait(460, my);
+        return wait(280, my);
       }).then(function (ok) {
         if (!ok || my !== token) return;
         setState('building');
